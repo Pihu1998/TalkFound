@@ -1,0 +1,9 @@
+[build]
+  command = "npx next build"
+  publish = ".next"
+
+[build.environment]
+  # Turbopack's persistent build cache records environment variable values to
+  # track invalidation. That cache is never published, so exclude it from
+  # secrets scanning. Published output and source code are still scanned.
+  SECRETS_SCAN_OMIT_PATHS = ".netlify/.next/cache/**,.next/cache/**"
